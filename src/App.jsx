@@ -38,7 +38,7 @@ function MusicButton() {
         if (!Ctx) return;
         const ctx = new Ctx();
         const master = ctx.createGain();
-        master.gain.value = 0.035;
+        master.gain.value = 0.12;
         master.connect(ctx.destination);
         const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
         const oscillators = notes.map((freq, i) => {
@@ -70,6 +70,8 @@ function MusicButton() {
         audioRef.current = window.setInterval(playNote, 850);
       }
       await nodesRef.current.ctx.resume();
+      console.log("Audio Context:", nodesRef.current.ctx.state);
+      setPlaying(true);
       setPlaying(true);
     } catch (error) {
       console.error("Could not start the ambient sound", error);
